@@ -8,16 +8,29 @@ const buildTimeDate = new Date(buildInfo.time)
 const buildTimeAgo = useTimeAgo(buildTimeDate, timeAgoOptions)
 
 const colorMode = useColorMode()
-function toggleDark() {
-  colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
+function cycleColorMode() {
+  if (colorMode.value === 'light')
+    colorMode.preference = 'dim'
+  else if (colorMode.value === 'dim')
+    colorMode.preference = 'dark'
+  else
+    colorMode.preference = 'light'
 }
+
+const colorModeIcon = computed(() => {
+  if (colorMode.value === 'light')
+    return 'i-ri:sun-line'
+  if (colorMode.value === 'dim')
+    return 'i-ri:contrast-2-line'
+  return 'i-ri:moon-line'
+})
 </script>
 
 <template>
   <footer p4 text-sm text-secondary-light flex="~ col">
     <div flex="~ gap2" items-center mb4>
       <CommonTooltip :content="$t('nav.toggle_theme')">
-        <button flex dark-i-ri:sun-line i-ri:moon-line text-lg :aria-label="$t('nav.toggle_theme')" @click="toggleDark()" />
+        <button flex :class="colorModeIcon" text-lg :aria-label="$t('nav.toggle_theme')" @click="cycleColorMode()" />
       </CommonTooltip>
       <CommonTooltip :content="$t('nav.zen_mode')">
         <button

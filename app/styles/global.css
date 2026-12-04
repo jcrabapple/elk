@@ -1,7 +1,6 @@
 html {
   font-size: var(--font-size, 15px);
   width: 100%;
-  width: 100vw;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
@@ -183,7 +182,8 @@ body,
   padding: 0;
 }
 
-html.dark {
+html.dark,
+html.dim {
   color-scheme: dark;
 }
 

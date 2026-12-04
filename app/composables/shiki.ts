@@ -49,7 +49,7 @@ export function useHighlighter(lang: Lang): {
 }
 
 function useShikiTheme() {
-  return useColorMode().value === 'dark' ? 'vitesse-dark' : 'vitesse-light'
+  return useColorMode().value === 'light' ? 'vitesse-light' : 'vitesse-dark'
 }
 
 const HTML_ENTITY_REGEX = /[<>&'"]/g

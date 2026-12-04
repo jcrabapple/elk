@@ -45,6 +45,7 @@ export const NOTIFICATION_FILTER_TYPES: mastodon.v1.NotificationType[] = [
 export const THEME_COLORS = {
   defaultTheme: '#cc7d24',
   themeDark: '#111111',
+  themeDim: '#1e2127',
   themeLight: '#fafafa',
   backgroundDark: '#fafafa',
   backgroundLight: '#111111',

@@ -255,10 +255,21 @@ export function provideGlobalCommands() {
     scope: 'Preferences',
 
     name: () => t('command.toggle_dark_mode'),
-    icon: () => colorMode.value === 'light' ? 'i-ri:sun-line' : 'i-ri:moon-line',
+    icon: () => {
+      if (colorMode.value === 'light')
+        return 'i-ri:sun-line'
+      if (colorMode.value === 'dim')
+        return 'i-ri:contrast-2-line'
+      return 'i-ri:moon-line'
+    },
 
     onActivate() {
-      colorMode.preference = colorMode.value === 'light' ? 'dark' : 'light'
+      if (colorMode.value === 'light')
+        colorMode.preference = 'dim'
+      else if (colorMode.value === 'dim')
+        colorMode.preference = 'dark'
+      else
+        colorMode.preference = 'light'
     },
   })
 

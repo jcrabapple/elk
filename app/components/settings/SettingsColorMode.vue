@@ -14,6 +14,11 @@ const modes = [
     mode: 'dark',
   },
   {
+    icon: 'i-ri-contrast-2-line',
+    label: 'settings.interface.dim_mode',
+    mode: 'dim',
+  },
+  {
     icon: 'i-ri-sun-line',
     label: 'settings.interface.light_mode',
     mode: 'light',
@@ -31,14 +36,14 @@ const modes = [
     <h2 id="interface-cm" font-medium>
       {{ $t('settings.interface.color_mode') }}
     </h2>
-    <div flex="~ gap4 wrap" w-full role="group" aria-labelledby="interface-cm">
+    <div flex="~ gap3 wrap" w-full role="group" aria-labelledby="interface-cm">
       <button
         v-for="{ icon, label, mode } in modes"
         :key="mode"
         type="button"
-        btn-text flex-1 flex="~ gap-1 center" p4 border="~ base rounded" bg-base ws-nowrap
+        btn-text flex-1 flex="~ gap-1.5 center" p3 border="~ rounded" ws-nowrap transition-100
         :aria-pressed="colorMode.preference === mode ? 'true' : 'false'"
-        :class="colorMode.preference === mode ? 'pointer-events-none' : 'filter-saturate-0'"
+        :class="colorMode.preference === mode ? 'pointer-events-none border-primary bg-primary-fade' : 'border-base bg-base filter-saturate-0 hover:bg-active'"
         @click="setColorMode(mode)"
       >
         <span :class="`${icon}`" />

@@ -69,6 +69,10 @@ export default defineConfig({
   presets: [
     presetUno({
       attributifyPseudo: true,
+      dark: {
+        dark: ':is(.dark, .dim)',
+        light: '.light',
+      },
     }),
     presetAttributify(),
     presetIcons({

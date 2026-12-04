@@ -24,7 +24,7 @@ const colorMode = useColorMode()
 const useThemes = shallowRef<[string, ThemeColors][]>([])
 
 watch(() => colorMode.preference, (cm) => {
-  const dark = cm === 'dark' || (cm === 'system' && media.value)
+  const dark = cm === 'dark' || cm === 'dim' || (cm === 'system' && media.value)
   const newThemes = dark ? themes.get('dark')! : themes.get('light')!
   const key = settings.value.themeColors?.['--theme-color-name'] || THEME_COLORS.defaultTheme
   for (const [k, theme] of newThemes) {

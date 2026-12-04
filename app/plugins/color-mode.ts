@@ -6,7 +6,13 @@ export default defineNuxtPlugin(() => {
     meta: [{
       id: 'theme-color',
       name: 'theme-color',
-      content: () => colorMode.value === 'dark' ? THEME_COLORS.themeDark : THEME_COLORS.themeLight,
+      content: () => {
+        if (colorMode.value === 'dark')
+          return THEME_COLORS.themeDark
+        if (colorMode.value === 'dim')
+          return THEME_COLORS.themeDim
+        return THEME_COLORS.themeLight
+      },
     }],
   })
 })

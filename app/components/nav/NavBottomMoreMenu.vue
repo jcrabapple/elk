@@ -26,9 +26,30 @@ function clickEvent(mouse: MouseEvent) {
   }
 }
 
-function toggleDark() {
-  colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
+function cycleColorMode() {
+  if (colorMode.value === 'light')
+    colorMode.preference = 'dim'
+  else if (colorMode.value === 'dim')
+    colorMode.preference = 'dark'
+  else
+    colorMode.preference = 'light'
 }
+
+const colorModeIcon = computed(() => {
+  if (colorMode.value === 'light')
+    return 'i-ri:contrast-2-line'
+  if (colorMode.value === 'dim')
+    return 'i-ri:moon-line'
+  return 'i-ri:sun-line'
+})
+
+const colorModeLabel = computed(() => {
+  if (colorMode.value === 'light')
+    return 'menu.toggle_theme.dim'
+  if (colorMode.value === 'dim')
+    return 'menu.toggle_theme.dark'
+  return 'menu.toggle_theme.light'
+})
 
 watch(modelValue, (val) => {
   if (val && typeof document !== 'undefined')
@@ -149,14 +170,14 @@ const { dragging, dragDistance } = invoke(() => {
           transition="transform ease-in"
           flex-1 min-w-48 py-6 mb="-1px"
           of-y-auto scrollbar-hide overscroll-none max-h="[calc(100vh-200px)]"
-          rounded-t-lg bg="white/85 dark:neutral-900/85" backdrop-filter
+          rounded-t-lg bg="[rgba(var(--rgb-bg-base),0.92)]" backdrop-filter
           border-t-1 border-base
         >
           <!-- Nav -->
           <NavSide />
 
           <!-- Divider line -->
-          <div border="neutral-300 dark:neutral-700 t-1" m="x-3 y-2" />
+          <div border="base t-1" m="x-3 y-2" />
 
           <!-- Function menu -->
           <div flex="~ col gap2">
@@ -166,11 +187,11 @@ const { dragging, dragDistance } = invoke(() => {
               block px-5 py-2 focus-blue w-full
               text-sm text-base capitalize text-left whitespace-nowrap
               transition-colors duration-200 transform
-              hover="bg-gray-100 dark:(bg-gray-700 text-white)"
-              @click="toggleDark()"
+              hover:bg-active
+              @click="cycleColorMode()"
             >
-              <span class="i-ri:sun-line dark:i-ri:moon-line flex-shrink-0 text-xl me-4 !align-middle" />
-              {{ colorMode.value === 'light' ? $t('menu.toggle_theme.dark') : $t('menu.toggle_theme.light') }}
+              <span :class="colorModeIcon" class="flex-shrink-0 text-xl me-4 !align-middle" />
+              {{ $t(colorModeLabel) }}
             </button>
 
             <!-- Zen Mode -->
@@ -179,7 +200,7 @@ const { dragging, dragDistance } = invoke(() => {
               block px-5 py-2 focus-blue w-full
               text-sm text-base capitalize text-left whitespace-nowrap
               transition-colors duration-200 transform
-              hover="bg-gray-100 dark:(bg-gray-700 text-white)"
+              hover:bg-active
               :aria-label="$t('nav.zen_mode')"
               @click="togglePreferences('zenMode')"
             >

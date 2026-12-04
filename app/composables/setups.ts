@@ -57,7 +57,7 @@ export function setupPageHeader() {
       ? () => [{
           key: 'webmanifest',
           rel: 'manifest',
-          href: `/manifest-${locale.value}${colorMode.value === 'dark' ? '-dark' : ''}.webmanifest`,
+          href: `/manifest-${locale.value}${colorMode.value !== 'light' ? '-dark' : ''}.webmanifest`,
         }]
       : [],
   })
