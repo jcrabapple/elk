@@ -78,11 +78,11 @@ const { editor } = useTiptap({
       draft.value.lastUpdated = Date.now()
     },
   }),
-  placeholder: computed(() => placeholder ?? draft.value.params.inReplyToId ? t('placeholder.replying') : t('placeholder.default_1')),
+  placeholder: computed(() => placeholder ?? (draft.value.params.inReplyToId ? t('placeholder.replying') : t('placeholder.default_1'))),
   autofocus: shouldExpanded.value,
   onSubmit: publish,
   onFocus() {
-    if (!isExpanded && draft.value.initialText) {
+    if (!isExpanded.value && draft.value.initialText) {
       editor.value?.chain().insertContent(`${draft.value.initialText} `).focus('end').run()
       draft.value.initialText = ''
     }
@@ -179,10 +179,6 @@ function setInitialScheduledTime() {
     scheduledTime.value = getDatetimeInputFormat(initialDateTime.value)
   }
 }
-
-watchEffect(() => {
-  draft.value.params.scheduledAt = scheduledTime.value
-})
 
 // Calculate the minimum scheduled time.
 // Mastodon API allows to set the scheduled time to 5 minutes in the future
@@ -435,28 +431,6 @@ const detectLanguage = useDebounceFn(async () => {
               <header id="publish-failed" flex justify-between>
                 <div flex items-center gap-x-2 font-bold>
                   <div aria-hidden="true" i-ri:error-warning-fill />
-                  <p>{{ $t('state.publish_failed') }}</p>
-                </div>
-                <CommonTooltip placement="bottom" :content="$t('action.clear_publish_failed')">
-                  <button
-                    flex rounded-4 p1 hover:bg-active cursor-pointer transition-100
-                    :aria-label="$t('action.clear_publish_failed')" @click="failedMessages = []"
-                  >
-                    <span aria-hidden="true" w="1.75em" h="1.75em" i-ri:close-line />
-                  </button>
-                </CommonTooltip>
-              </header>
-              <ol ps-2 sm:ps-1>
-                <li v-for="(error, i) in failedMessages" :key="i" flex="~ col sm:row" gap-y-1 sm:gap-x-2>
-                  <strong>{{ i + 1 }}.</strong>
-                  <span>{{ error }}</span>
-                </li>
-              </ol>
-            </CommonErrorMessage>
-            <CommonErrorMessage v-if="failedMessages.length > 0" described-by="publish-failed">
-              <header id="publish-failed" flex justify-between>
-                <div flex items-center gap-x-2 font-bold>
-                  <div aria-hidden="true" i-ri:error-warning-fill />
                   <p>{{ scheduledTime ? $t('state.schedule_failed') : $t('state.publish_failed') }}</p>
                 </div>
                 <CommonTooltip
@@ -578,7 +552,7 @@ const detectLanguage = useDebounceFn(async () => {
           <template v-if="hasQuote">
             <div flex justify-end mt-2>
               <button
-                text-sm px-2 py-1 rounded-3 hover:bg-gray-300
+                text-sm px-2 py-1 rounded-3 hover:bg-active
                 flex="~ gap1" items-center
                 :aria-label="$t('action.remove_quote')"
                 @click="removeQuote"
@@ -690,6 +664,8 @@ const detectLanguage = useDebounceFn(async () => {
                 <input
                   v-model="scheduledTime"
                   p2
+                  bg-base
+                  text-base
                   type="datetime-local"
                   name="schedule-datetime"
                   :min="getDatetimeInputFormat(minimumScheduledTime)"

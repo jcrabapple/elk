@@ -98,8 +98,8 @@ function save() {
         <button
           v-for="{ name, label, icon } in availableNavButtons"
           :key="name"
-          btn-text flex="~ gap-2" items-center p2 border="~ base rounded" bg-base ws-nowrap
-          :class="isAdded(name) ? 'text-secondary hover:text-second bg-auto' : ''"
+          btn-base flex="~ gap-2" items-center px-3 py-2 border="~ rounded" ws-nowrap transition-100
+          :class="isAdded(name) ? 'border-primary bg-primary-fade text-primary' : 'border-base bg-base text-secondary hover:text-base hover:bg-active'"
           type="button"
           role="switch"
           :aria-checked="isAdded(name)"

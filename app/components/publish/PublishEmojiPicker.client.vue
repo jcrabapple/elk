@@ -16,9 +16,11 @@ const colorMode = useColorMode()
 async function openEmojiPicker() {
   await updateCustomEmojis()
 
+  const emojiTheme = colorMode.value === 'light' ? 'light' : 'dark'
+
   if (picker.value) {
     picker.value.update({
-      theme: colorMode,
+      theme: emojiTheme,
       custom: customEmojisData.value,
     })
   }
@@ -38,7 +40,7 @@ async function openEmojiPicker() {
           emit('selectCustom', { src, alt, 'data-emoji-id': name })
       },
       set: 'twitter',
-      theme: colorMode,
+      theme: emojiTheme,
       custom: customEmojisData.value,
       i18n,
     })
