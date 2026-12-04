@@ -24,7 +24,7 @@ const isRootPath = computed(() => route.name === 'settings')
               {{ $t('nav.settings') }}
             </MainTitle>
           </template>
-          <div xl:w-97 lg:w-78 w-full>
+          <div xl:w-72 lg:w-64 w-full>
             <SettingsItem
               v-if="currentUser"
               command

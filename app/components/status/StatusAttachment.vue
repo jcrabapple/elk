@@ -146,7 +146,10 @@ watch(shouldLoadAttachment, () => {
             aspectRatio,
             objectPosition,
           }"
-          :class="!shouldLoadAttachment ? 'brightness-60 hover:brightness-70 transition-filter' : ''"
+          :class="[
+            !shouldLoadAttachment ? 'brightness-60 hover:brightness-70 transition-filter' : '',
+            !fullSize ? 'max-h-520px' : '',
+          ]"
         >
           <source :src="attachment.url || attachment.previewUrl" type="video/mp4">
         </video>
@@ -184,6 +187,7 @@ watch(shouldLoadAttachment, () => {
             aspectRatio,
             objectPosition,
           }"
+          :class="!fullSize ? 'max-h-520px' : ''"
         >
           <source :src="attachment.url || attachment.previewUrl" type="video/mp4">
         </video>
@@ -235,7 +239,10 @@ watch(shouldLoadAttachment, () => {
           w-full
           object-cover
           :draggable="shouldLoadAttachment"
-          :class="!shouldLoadAttachment ? 'brightness-60 hover:brightness-70 transition-filter' : ''"
+          :class="[
+            !shouldLoadAttachment ? 'brightness-60 hover:brightness-70 transition-filter' : '',
+            !fullSize ? 'max-h-520px' : '',
+          ]"
         />
         <span
           v-if="!shouldLoadAttachment"

@@ -36,7 +36,7 @@ const exploreLink = computed(() => {
 </script>
 
 <template>
-  <nav sm:px3 flex="~ col gap2" shrink text-size-base leading-normal md:text-lg h-full mt-1 overflow-y-auto>
+  <nav sm:px-2 flex="~ col gap-0.5" shrink text-size-base leading-normal md:text-base xl:text-1.05rem h-full mt-0.5 overflow-y-auto>
     <NavSideItem :text="$t('nav.search')" to="/search" icon="i-ri:search-line" xl:hidden :command="command" />
 
     <div class="spacer" shrink xl:hidden />
@@ -74,9 +74,9 @@ const exploreLink = computed(() => {
 
 <style scoped>
   .spacer {
-    margin-top: 0.5em;
+    margin-top: 0.35rem;
   }
-  @media screen and ( max-height: 920px ) and ( min-width: 640px ) {
+  @media screen and ( max-height: 860px ) and ( min-width: 640px ) {
     .spacer {
       margin-top: 0;
     }
